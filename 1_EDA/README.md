@@ -1,48 +1,28 @@
-# heading 1
+# 🔍 Exploratory Data Analysis w/ SQL: Job Market Analytics
 
-## heading 2
+![EDA project overview](<../1_EDA/images/1_1_Project1_EDA%20(1).png>)
 
-### heading 3
+A SQL project analyzing the data engineer job market using real world job posting data. It demonstrates my ability to **write production-quality analytical SQL, design efficient queries, and turn business questions into data-driven insights**.
 
-Normal text
+---
 
-**Bold TEXT**
+## 🧾 Executive Summary (For Hiring Managers)
 
-_Italics TEXT_
+- ✅ **Project scope:** Built **3 analytical queries** that answer key questions about the data engineer job market
+- ✅ **Data modeling:** Used **multi-table joins** across fact and dimension tables to extract insights
+- ✅ **Analytics:** Applied **aggregations, filtering, and sorting** to find top skills by demand, salary, and overall value
+- ✅ **Outcomes:** Delivered **actionable insights** on SQL/Python dominance, cloud trends, and salary patterns
 
-`this is code`
+If you only have a minute, review these:
 
-- bullet 1
-- bullet 2
+1. [`01_top_demanded_skills.sql`](./01_top_demanded_skills.sql) – demand analysis with multi-table joins
+2. [`02_top_paying_skills.sql`](./02_top_paying_skills.sql) – salary analysis with aggregations
+3. [`03_optimal_skills.sql`](./03_optimal_skills.sql) – combined demand/salary optimization query
 
-1. number 1
+## 🧩 Problem & Context
 
-[Google link](http://google.com)
+Job market analysts need to answer questions like:
 
-<img src="../1_EDA/images/1_1_Project1_EDA%20(1).png" alt="drawing" width="300"/>
-
-```sql
-SELECT
-    sd.skills,
-    ROUND(MEDIAN(jpf.salary_year_avg),1) AS med_sal,
-    --COUNT(jpf.*) AS demand_count,
-    COUNT(jpf.*) AS correct_dem,
-    ROUND(LN(COUNT(jpf.*)),1) AS natural_log,
-    ROUND((MEDIAN(jpf.salary_year_avg) * LN(COUNT(jpf.*)))/1_000_000, 2 ) AS optimal_score
-FROM job_postings_fact AS jpf
-INNER JOIN skills_job_dim AS sjd
-    ON jpf.job_id = sjd.job_id
-INNER JOIN skills_dim AS sd
-    ON sjd.skill_id = sd.skill_id
-WHERE
-    jpf.job_title_short = 'Data Engineer'
-    AND jpf.salary_year_avg IS NOT NULL
-    AND jpf.job_work_from_home = true
-GROUP BY
-    sd.skills
-HAVING
-    count(jpf.*) > 100
-ORDER BY
-    natural_log desc
-LIMIT 10;
-```
+- 🎯 **Most in-demand:** _Which skills are most in-demand for data engineers?_
+- 💰 **Highest paid:** _Which skills command the highest salaries?_
+- ⚖️ **Best trade-off:** _What is the optimal skill set balancing demand and compensation?_
