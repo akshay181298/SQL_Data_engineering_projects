@@ -6,6 +6,6 @@ The following project are a collection of SQL projects that i have worked on to 
 
 ## Projects
 
-### [1.EDA](./1_EDA/) - Exploratory data analysis.
+### [1.EDA](./1_EDA) - Exploratory data analysis.
 
-<img src="/1_EDA/images/1_1_Project1_EDA%20(1).png" alt="drawing" width="300"/>
+(<../1_EDA/images/1_1_Project1_EDA%20(1).png>)
