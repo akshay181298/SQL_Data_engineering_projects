@@ -8,4 +8,6 @@ The following project are a collection of SQL projects that i have worked on to 
 
 ### [1.EDA](./1_EDA) - Exploratory data analysis.
 
-(<../1_EDA/images/1_1_Project1_EDA%20(1).png>)
+(<SQL_project\1_EDA\images\1_1_Project1_EDA (1).png>)
+
+(</SQL_project/1_EDA/images/1_1_Project1_EDA%20(1).png>)
